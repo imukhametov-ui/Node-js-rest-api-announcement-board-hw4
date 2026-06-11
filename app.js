@@ -2,7 +2,7 @@ import express from 'express'
 import swaggerUi from 'swagger-ui-express'
 import swaggerJsdoc from 'swagger-jsdoc'
 import { errors as celebrateErrors } from 'celebrate'
-
+import announcementsRouter from './src/routes/announcements.routes.js'
 const app = express()
 
 // Swagger configuration
@@ -20,7 +20,7 @@ const swaggerOptions = {
       },
     ],
   },
-  apis: [],
+ apis: ['./src/routes/*.js'],
 }
 
 const swaggerSpec = swaggerJsdoc(swaggerOptions)
@@ -28,7 +28,7 @@ const swaggerSpec = swaggerJsdoc(swaggerOptions)
 app.use(express.json())
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
-
+app.use('/announcements', announcementsRouter)
 app.use(celebrateErrors())
 
 // Our routes would go here, for example:

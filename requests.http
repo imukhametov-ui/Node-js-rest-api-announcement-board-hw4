@@ -1,0 +1,60 @@
+### GET all announcements
+GET http://localhost:3000/announcements
+
+### GET with search
+GET http://localhost:3000/announcements?search=iPhone
+
+### GET with sort and page
+GET http://localhost:3000/announcements?sort=oldest&page=1
+
+### GET existing announcement
+GET http://localhost:3000/announcements/1
+
+### GET non-existing announcement
+GET http://localhost:3000/announcements/999999
+
+### POST valid announcement
+POST http://localhost:3000/announcements
+Content-Type: application/json
+
+{
+  "title": "iPhone 15",
+  "description": "Новий телефон у гарному стані",
+  "price": 35000,
+  "category": "sale",
+  "contactInfo": "+380501112233"
+}
+
+### POST invalid announcement
+POST http://localhost:3000/announcements
+Content-Type: application/json
+
+{
+  "title": "abc",
+  "description": "short",
+  "price": -10,
+  "category": "wrong",
+  "contactInfo": "1"
+}
+
+### PATCH existing announcement
+PATCH http://localhost:3000/announcements/1
+Content-Type: application/json
+
+{
+  "price": 32000
+}
+
+### PATCH non-existing announcement
+PATCH http://localhost:3000/announcements/999999
+Content-Type: application/json
+
+{
+  "price": 30000
+}
+
+### DELETE existing announcement
+DELETE http://localhost:3000/announcements/1
+
+### DELETE non-existing announcement
+DELETE http://localhost:3000/announcements/999999
