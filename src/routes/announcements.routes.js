@@ -13,7 +13,7 @@ import {
   createAnnouncementValidator,
   updateAnnouncementValidator
 } from '../validators/announcementValidator.js'
-
+import { authenticate } from '../middleware/auth.middleware.js'
 const router = express.Router()
 
 /**
@@ -95,7 +95,7 @@ router.get('/:id', idValidator, getAnnouncementById)
  *       400:
  *         description: Validation error
  */
-router.post('/', createAnnouncementValidator, createAnnouncement)
+router.post('/', authenticate, createAnnouncementValidator, createAnnouncement)
 
 /**
  * @swagger
@@ -135,7 +135,7 @@ router.post('/', createAnnouncementValidator, createAnnouncement)
  *       404:
  *         description: Announcement not found
  */
-router.patch('/:id', idValidator, updateAnnouncementValidator, updateAnnouncement)
+router.patch('/:id', authenticate, idValidator, updateAnnouncementValidator, updateAnnouncement)
 
 /**
  * @swagger
@@ -154,6 +154,6 @@ router.patch('/:id', idValidator, updateAnnouncementValidator, updateAnnouncemen
  *       404:
  *         description: Announcement not found
  */
-router.delete('/:id', idValidator, deleteAnnouncement)
+router.delete('/:id', authenticate, idValidator, deleteAnnouncement)
 
 export default router
