@@ -1,3 +1,8 @@
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJpdmFuX3BldHJlbmtvIiwiaWF0IjoxNzgyODU4OTU5LCJleHAiOjE3ODI4NTk4NTl9.icRLgSslgsnZQnGA_RYRP7v84O02JYTF7_OA0MtXJWc
+@refreshToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJpdmFuX3BldHJlbmtvIiwiaWF0IjoxNzgyODU1MjM0LCJleHAiOjE3ODM0NjAwMzR9.-6PdCo2O8-fPZx-VKyz8UaBm55JmRqeQM1D0GeaSYII
+### Me with token
+GET http://localhost:3000/auth/me
+Authorization: Bearer {{accessToken}}
 ### GET all announcements
 GET http://localhost:3000/announcements
 
@@ -16,6 +21,7 @@ GET http://localhost:3000/announcements/999999
 ### POST valid announcement
 POST http://localhost:3000/announcements
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
   "title": "iPhone 15",
@@ -28,6 +34,7 @@ Content-Type: application/json
 ### POST invalid announcement
 POST http://localhost:3000/announcements
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
   "title": "abc",
@@ -40,6 +47,7 @@ Content-Type: application/json
 ### PATCH existing announcement
 PATCH http://localhost:3000/announcements/1
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
   "price": 32000
@@ -48,13 +56,32 @@ Content-Type: application/json
 ### PATCH non-existing announcement
 PATCH http://localhost:3000/announcements/999999
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
   "price": 30000
 }
+### Register
+POST http://localhost:3000/auth/register
+Content-Type: application/json
 
+{
+  "username": "ivan_petrenko",
+  "password": "123456",
+  "name": "Ivan"
+}
 ### DELETE existing announcement
 DELETE http://localhost:3000/announcements/1
-
+Authorization: Bearer {{accessToken}}
 ### DELETE non-existing announcement
 DELETE http://localhost:3000/announcements/999999
+Authorization: Bearer {{accessToken}}
+
+### Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "username": "ivan_petrenko",
+  "password": "123456"
+}
