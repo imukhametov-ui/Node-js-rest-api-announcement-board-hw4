@@ -1,5 +1,6 @@
 @accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJpdmFuX3BldHJlbmtvIiwiaWF0IjoxNzgyODU4OTU5LCJleHAiOjE3ODI4NTk4NTl9.icRLgSslgsnZQnGA_RYRP7v84O02JYTF7_OA0MtXJWc
 @refreshToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJpdmFuX3BldHJlbmtvIiwiaWF0IjoxNzgyODU1MjM0LCJleHAiOjE3ODM0NjAwMzR9.-6PdCo2O8-fPZx-VKyz8UaBm55JmRqeQM1D0GeaSYII
+@otherAccessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJpdmFuX3BldHJlbmtvIiwiaWF0IjoxNzgyODU1MjM0LCJleHAiOjE3ODM0NjAwMzR9.-6PdCo2O8-fPZx-VKyz8UaBm55JmRqeQM1D0GeaSYII
 ### Me with token
 GET http://localhost:3000/auth/me
 Authorization: Bearer {{accessToken}}
@@ -85,3 +86,26 @@ Content-Type: application/json
   "username": "ivan_petrenko",
   "password": "123456"
 }
+### Me with token
+GET http://localhost:3000/auth/me
+Authorization: Bearer {{accessToken}}
+
+### Logout
+POST http://localhost:3000/auth/logout
+Authorization: Bearer {{accessToken}}
+
+### PATCH foreign announcement - should return 403
+PATCH http://localhost:3000/announcements/1
+Content-Type: application/json
+Authorization: Bearer {{otherAccessToken}}
+
+{
+  "price": 10000
+}
+
+### DELETE foreign announcement - should return 403
+DELETE http://localhost:3000/announcements/1
+Authorization: Bearer {{otherAccessToken}}
+### Logout
+POST http://localhost:3000/auth/logout
+Authorization: Bearer {{accessToken}}

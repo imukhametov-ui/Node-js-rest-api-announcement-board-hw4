@@ -59,6 +59,7 @@ export const createAnnouncement = async (req, res) => {
       }
     }
   })
+  
 
   res.status(201).json(announcement)
 }
